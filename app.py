@@ -52,7 +52,7 @@ def rechercher_demande():
 
 def menu():
     while True:
-        print("\n=== ProManager — V0 ===")
+        print("\n=== ProManager V0 avec suivi Git ===")
         print("1. Ajouter une demande")
         print("2. Afficher les demandes")
         print("3. Rechercher par identifiant")
