@@ -44,3 +44,8 @@ env/
 
 # Logs
 *.log
+
+# Local databases and operating system files
+*.db
+*.sqlite3
+.DS_Store
