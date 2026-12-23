@@ -17,11 +17,22 @@ python -m venv .venv
 ## Lancer les versions
 
 ```powershell
-python app.py       # V0 : demandes stockées dans des dictionnaires
-python app_v1.py    # V1 : objets Utilisateur, Demande et Gestionnaire
+python app.py                  # V0 : demandes stockées dans des dictionnaires
+python app_v1.py               # V1 : objets Utilisateur, Demande et Gestionnaire (en mémoire)
+python -m promanager.console   # V2 : package promanager avec persistance SQLite
 ```
 
-La V1 permet de créer, lister, rechercher, affecter et clôturer des demandes. Un titre doit contenir au moins cinq caractères. La priorité doit être `Basse`, `Normale` ou `Haute`. Les utilisateurs de démonstration sont Awa (demandeuse) et Moussa (responsable).
+La V1 et la V2 permettent de créer, lister, rechercher, affecter et clôturer des demandes (la V2 ajoute la suppression avec confirmation). Un titre doit contenir au moins cinq caractères. La priorité doit être `Basse`, `Normale` ou `Haute`. Les utilisateurs de démonstration sont Awa (demandeuse) et Moussa (responsable).
+
+## Persistance (V2)
+
+- **Emplacement de la base** : `promanager.sqlite3` à la racine du dépôt (créé automatiquement au lancement via `promanager/base.py`, ignoré par Git).
+- **Résultat de la recette après redémarrage** :
+  - La création de `#1 Réparer le réseau [Haute]` est conservée après fermeture et relance de `python -m promanager.console`.
+  - Une clôture immédiate sur une demande `Nouvelle` est refusée (`Seule une demande en cours est clôturable`).
+  - Après affectation à `Moussa` et redémarrage, la recherche restitue `#1 Réparer le réseau [Haute] En cours / Responsable : Moussa`.
+  - Après clôture et redémarrage, la recherche restitue `#1 Réparer le réseau [Haute] Clôturée / Responsable : Moussa`.
+  - Un titre invalide (`abc`) est refusé sans être enregistré en base ; la suppression après confirmation (`oui`) retire bien la demande tout en conservant les autres enregistrements.
 
 ## Vérifier les règles métier
 
@@ -33,4 +44,4 @@ Le script contrôle la création et les identifiants, la recherche, les priorit�
 
 ## Limites
 
-Les demandes sont conservées uniquement en mémoire. Elles disparaissent lorsque l'application se ferme. La V1 ne fournit ni authentification ni gestion interactive des utilisateurs.
+Les versions V0 (`app.py`) et V1 (`app_v1.py`) conservent les demandes uniquement en mémoire. La V2 (`python -m promanager.console`) assure la persistance dans SQLite, mais ne fournit ni authentification ni gestion interactive des utilisateurs.
