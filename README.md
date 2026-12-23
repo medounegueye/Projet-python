@@ -4,23 +4,31 @@ ProManager est une application console de suivi de demandes. Le projet conserve 
 
 ## Prérequis
 
-- Python 3
-- Aucune bibliothèque externe : le projet utilise uniquement la bibliothèque standard.
+- Python 3.10 ou supérieur
+- Bibliothèque standard uniquement pour V0, V1 et V2 console
+- Pour l'API web V3 : `fastapi>=0.115,<1`, `pydantic>=2,<3`, `uvicorn`
 
-Pour créer et activer l'environnement virtuel sous PowerShell :
+Pour créer et activer l'environnement virtuel sous PowerShell, puis installer les dépendances V3 :
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
+python -m pip install "fastapi>=0.115,<1" "pydantic>=2,<3" uvicorn
 ```
 
 ## Lancer les versions
 
 ```powershell
-python app.py                  # V0 : demandes stockées dans des dictionnaires
-python app_v1.py               # V1 : objets Utilisateur, Demande et Gestionnaire (en mémoire)
-python -m promanager.console   # V2 : package promanager avec persistance SQLite
+python app.py                                 # V0 : demandes stockées dans des dictionnaires
+python app_v1.py                              # V1 : objets Utilisateur, Demande et Gestionnaire (en mémoire)
+python -m promanager.console                  # V2 : package promanager avec persistance SQLite (initialise la base)
+python -m uvicorn promanager.api:app --reload # V3 : API FastAPI et page web de suivi
 ```
+
+En V3, après initialisation de la base (via `python -m promanager.console`) et démarrage d'Uvicorn :
+- Page de suivi web : `http://127.0.0.1:8000/`
+- Documentation interactive Swagger UI : `http://127.0.0.1:8000/docs`
+- État du service : `http://127.0.0.1:8000/sante`
 
 La V1 et la V2 permettent de créer, lister, rechercher, affecter et clôturer des demandes (la V2 ajoute la suppression avec confirmation). Un titre doit contenir au moins cinq caractères. La priorité doit être `Basse`, `Normale` ou `Haute`. Les utilisateurs de démonstration sont Awa (demandeuse) et Moussa (responsable).
 
